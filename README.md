@@ -5,7 +5,7 @@ Projekt realizuje grę zręcznościową **Astro Slalom** na platformie **BBC mic
 
 Gracz steruje statkiem kosmicznym umieszczonym w dolnym rzędzie matrycy LED (`5x5`), poruszając się w lewo (**przycisk A**) oraz w prawo (**przycisk B**). Z górnej krawędzi ekranu spadają meteoryty — za każdy ominięty obiekt gracz otrzymuje **10 punktów**, a tempo gry stopniowo wzrasta. Przed rozpoczęciem partii przycisk **B** pozwala wybrać identyfikator gracza (`G1`–`G9`), a przycisk **A** uruchamia rozgrywkę.
 
-W momencie kolizji gra kończy się, wyświetla zdobyte punkty i wysyła wynik drogą radiową (kanał `67`) do bramy wykładowcy, skąd trafia on przez internet (HTTPS POST) do serwera aplikacji uruchomionego na własnym środowisku **Proxmox VE** (wystawionego przez **Cloudflare Zero Trust Tunnel**).
+W momencie kolizji gra kończy się, wyświetla zdobyte punkty i wysyła wynik drogą radiową (kanał `67`) do bramy, skąd trafia on przez internet (HTTPS POST) do serwera aplikacji uruchomionego na własnym środowisku **Proxmox VE** (wystawionego przez **Cloudflare Zero Trust Tunnel**).
 
 ## 2. Adresy usługi
 * **Tablica wyników na żywo (WWW):** https://gra.dpalamar.pl
