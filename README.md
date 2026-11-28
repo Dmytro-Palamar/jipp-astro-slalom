@@ -24,7 +24,7 @@ Przykład wysyłanej wiadomości:
 id:G1;wynik:120;adresAPI:[https://gra.dpalamar.pl/wyniki](https://gra.dpalamar.pl/wyniki)
 ```
 
-### Żądanie HTTP POST z bramy wykładowcy (JSON)
+### Żądanie HTTP POST z bramy (JSON)
 ```json
 {
   "id": "G1",
@@ -50,7 +50,7 @@ Grafika poglądowa diagramu: [`diagram_slalom.jpg`](./diagram_slalom.jpg)
 flowchart LR
     Gracz["<b>Gracz</b><br/>[Osoba]<br/>Steruje statkiem na micro:bit i sprawdza ranking"]
     System["<b>System Astro Slalom</b><br/>[Software System]<br/>Gra zręcznościowa, API oraz tablica wyników WWW"]
-    Brama["<b>Brama Wykładowcy</b><br/>[External System]<br/>Odbiera radio (grupa 67) i wysyła HTTPS POST"]
+    Brama["<b>Brama</b><br/>[External System]<br/>Odbiera radio (grupa 67) i wysyła HTTPS POST"]
 
     Gracz -->|Gra i przegląda wyniki| System
     System -->|Radio kanał 67| Brama
@@ -62,7 +62,7 @@ flowchart LR
 flowchart TB
     Gracz["<b>Gracz</b><br/>[Osoba]"]
     MB["<b>Gra Astro Slalom</b><br/>[BBC micro:bit / MakeCode]"]
-    GW["<b>Brama komunikacyjna</b><br/>[External: micro:bit + PC wykładowcy]"]
+    GW["<b>Brama komunikacyjna</b><br/>[External: micro:bit + PC]"]
 
     subgraph Homelab["Infrastruktura Własna (Proxmox + Cloudflare)"]
         CF["<b>Cloudflare Tunnel</b><br/>[HTTPS: gra.dpalamar.pl]"]
