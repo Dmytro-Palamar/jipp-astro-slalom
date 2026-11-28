@@ -43,7 +43,7 @@ Dane zapisywane są w bazie **SQLite** (`ranking_gry.db`) w tabeli `wyniki_gracz
 | `czas_zapisu` | `TEXT` | Data i godzina rejestracji wyniku po stronie API |
 
 ## 5. Architektura systemu (Model C4)
-Plik źródłowy dla `diagrams.net`: [`architektura-c4.drawio`](./architektura-c4.drawio).
+Grafika poglądowa diagramu: [`diagram_slalom.jpg`](./diagram_slalom.jpg)
 
 ### C1 – Kontekst systemu
 ```mermaid
