@@ -22,7 +22,7 @@ Po zakończeniu rozgrywki urządzenie wysyła pojedynczy pakiet tekstowy o maksy
 ```
 Przykład wysyłanej ramki:
 ```text
-22|120
+23|120
 ```
 Przed nadaniem pakietu kod weryfikuje poprawność znaków ASCII identyfikatora (brak separatora `|` oraz znaków końca linii) oraz długość całej wiadomości (`<= 19` znaków).
 
@@ -30,7 +30,7 @@ Przed nadaniem pakietu kod weryfikuje poprawność znaków ASCII identyfikatora 
 Brama wykładowcy na podstawie identyfikatora dopasowuje w arkuszu adres endpointu (`https://gra.dpalamar.pl/wyniki`) i przesyła wynik metodą `POST`:
 ```json
 {
-  "id": "22",
+  "id": "23",
   "wynik": 120
 }
 ```
