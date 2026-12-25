@@ -1,0 +1,136 @@
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram name="Page-1" id="crO27KjmnV6m6HIlj9A1">
+    <mxGraphModel dx="1653" dy="823" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#08427B;fontColor=#ffffff;strokeColor=#052E56;fontStyle=1" value="Gracz&#xa;[Osoba]&#xa;&#xa;Steruje statkiem w grze Astro Slalom na micro:bit i sprawdza tabelę wyników online" vertex="1">
+          <mxGeometry height="110" width="210" x="80" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#1168BD;fontColor=#ffffff;strokeColor=#0B4884;fontStyle=1" value="System Astro Slalom&#xa;[Software System]&#xa;&#xa;Obsługuje rozgrywkę zręcznościową, rejestruje punkty w bazie i publikuje ranking (gra.dpalamar.pl)" vertex="1">
+          <mxGeometry height="120" width="250" x="440" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="ext1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;fontStyle=1" value="Brama Wykładowcy&#xa;[External System]&#xa;&#xa;Odbiera komunikaty radiowe (grupa 67) i przekazuje je przez HTTP POST do endpointu studenta" vertex="1">
+          <mxGeometry height="120" width="230" x="830" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;" target="s1" value="Rozgrywa partię i przegląda ranking WWW">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#333333;" target="ext1" value="Nadaje wynik radiowo (kanał 67)&#xa;Odbiera żądanie HTTPS POST /wyniki">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="C2 - Kontenery" id="3491lRGLApQdA76Dfw1V">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1200" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2_user" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#08427B;fontColor=#ffffff;strokeColor=#052E56;fontStyle=1" value="Gracz&#xa;[Osoba]" vertex="1">
+          <mxGeometry height="80" width="160" x="60" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_mb" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;" value="Gra Astro Slalom&#xa;[Container: BBC micro:bit / MakeCode]&#xa;&#xa;Obsługuje ruch statku, kolizje z meteorytami i wysyłkę wyniku na kanale 67" vertex="1">
+          <mxGeometry height="100" width="230" x="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_gw" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;" value="Brama Wykładowcy&#xa;[External: micro:bit + PC]&#xa;&#xa;Tłumaczy komunikat tekstowy z radia na żądanie HTTP POST JSON" vertex="1">
+          <mxGeometry height="100" width="220" x="630" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_cf" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;" value="Cloudflare Zero Trust Tunnel&#xa;[Container: Reverse Proxy / HTTPS]&#xa;&#xa;Udostępnia usługę z domowego serwera Proxmox pod domeną gra.dpalamar.pl" vertex="1">
+          <mxGeometry height="100" width="220" x="630" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_api" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;" value="Serwer API i WWW&#xa;[Container: Python / FastAPI / Proxmox LXC]&#xa;&#xa;Obsługuje zapis POST /wyniki, odczyt GET /tabela oraz widok HTML" vertex="1">
+          <mxGeometry height="110" width="220" x="630" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_db" parent="1" style="shape=cylinder3;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;" value="Baza Danych&#xa;[Container: SQLite (ranking_gry.db)]&#xa;&#xa;Tabela wyniki_graczy przechowująca punkty i czas rozgrywki" vertex="1">
+          <mxGeometry height="110" width="200" x="940" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_web" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;" value=" Strona Rankingu&#xa;[Container: HTML / CSS / JS]&#xa;&#xa;Odpytuje co 5 s endpoint /tabela i prezentuje TOP 50 graczy" vertex="1">
+          <mxGeometry height="100" width="230" x="300" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ce1" edge="1" parent="1" source="c2_user" style="edgeStyle=orthogonalEdgeStyle;" target="c2_mb" value="Steruje przyciskami A/B">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce2" edge="1" parent="1" source="c2_user" style="edgeStyle=orthogonalEdgeStyle;" target="c2_web" value="Przegląda w przeglądarce">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce3" edge="1" parent="1" source="c2_mb" style="edgeStyle=orthogonalEdgeStyle;" target="c2_gw" value="Radio grupa 67 (String)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce4" edge="1" parent="1" source="c2_gw" style="edgeStyle=orthogonalEdgeStyle;" target="c2_cf" value="HTTPS POST /wyniki (JSON)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce5" edge="1" parent="1" source="c2_cf" style="edgeStyle=orthogonalEdgeStyle;" target="c2_api" value="HTTP port 8000">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce6" edge="1" parent="1" source="c2_api" style="edgeStyle=orthogonalEdgeStyle;" target="c2_db" value="SQL INSERT / SELECT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce7" edge="1" parent="1" source="c2_web" style="edgeStyle=orthogonalEdgeStyle;" target="c2_cf" value="HTTPS GET /tabela (JSON)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="C3 - Komponenty" id="ckG55dZyTGZINbxaACSw">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3_post" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#85BBF0;fontColor=#000000;strokeColor=#5D82A8;" value="Kontroler Zapisu&#xa;[Component: POST /wyniki]&#xa;&#xa;Przyjmuje wynik z bramy, konwertuje typy i nadaje znacznik czasu" vertex="1">
+          <mxGeometry height="100" width="230" x="100" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_val" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#85BBF0;fontColor=#000000;strokeColor=#5D82A8;" value="Model Wejściowy&#xa;[Component: Pydantic NowyWynik]&#xa;&#xa;Waliduje strukturę JSON {id, wynik}" vertex="1">
+          <mxGeometry height="90" width="230" x="100" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_get" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#85BBF0;fontColor=#000000;strokeColor=#5D82A8;" value="Kontroler Rankingu&#xa;[Component: GET /tabela]&#xa;&#xa;Pobiera i sortuje malejąco 50 najlepszych wyników" vertex="1">
+          <mxGeometry height="100" width="230" x="430" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_ui" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#85BBF0;fontColor=#000000;strokeColor=#5D82A8;" value="Widok Webowy&#xa;[Component: GET /]&#xa;&#xa;Zwraca interfejs HTML/JS z automatycznym odświeżaniem tabeli" vertex="1">
+          <mxGeometry height="100" width="230" x="750" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_repo" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#85BBF0;fontColor=#000000;strokeColor=#5D82A8;" value="Adapter Bazy SQLite&#xa;[Component: sqlite3]&#xa;&#xa;Zarządza połączeniem z plikiem ranking_gry.db i tabelą wyniki_graczy" vertex="1">
+          <mxGeometry height="90" width="230" x="430" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="c3e1" edge="1" parent="1" source="c3_post" style="edgeStyle=orthogonalEdgeStyle;" target="c3_val" value="Waliduje JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3e2" edge="1" parent="1" source="c3_post" style="edgeStyle=orthogonalEdgeStyle;" target="c3_repo" value="INSERT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3e3" edge="1" parent="1" source="c3_get" style="edgeStyle=orthogonalEdgeStyle;" target="c3_repo" value="SELECT TOP 50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3e4" edge="1" parent="1" source="c3_ui" style="edgeStyle=orthogonalEdgeStyle;" target="c3_get" value="fetch(&#39;/tabela&#39;)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="C4 - Kod" id="ynQfm_rj_Ve6xabx4Db7">
+    <mxGraphModel dx="1653" dy="823" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cl1" parent="1" style="rounded=0;whiteSpace=wrap;align=left;spacingLeft=10;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Courier New;" value="NowyWynik (Pydantic BaseModel)&#xa;------------------------------------&#xa;+ id: Union[str, int]&#xa;+ wynik: Union[int, float, str]" vertex="1">
+          <mxGeometry height="100" width="300" x="80" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="cl2" parent="1" style="rounded=0;whiteSpace=wrap;align=left;spacingLeft=10;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Courier New;" value="main.py (FastAPI)&#xa;------------------------------------&#xa;+ inicjalizuj_baze() -&gt; None&#xa;+ zapisz_wynik(dane: NowyWynik) -&gt; dict&#xa;+ pobierz_tabele() -&gt; list[dict]&#xa;+ strona_rankingu() -&gt; HTMLResponse" vertex="1">
+          <mxGeometry height="130" width="350" x="450" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cl3" parent="1" style="rounded=0;whiteSpace=wrap;align=left;spacingLeft=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Courier New;" value="Tabela SQLite: wyniki_graczy&#xa;------------------------------------&#xa;PK id_wpisu: INTEGER AUTOINCREMENT&#xa;   identyfikator: TEXT NOT NULL&#xa;   punkty: INTEGER NOT NULL&#xa;   czas_zapisu: TEXT NOT NULL" vertex="1">
+          <mxGeometry height="120" width="350" x="450" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="cl4" parent="1" style="rounded=0;whiteSpace=wrap;align=left;spacingLeft=10;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Courier New;" value="slalom.ts (MakeCode Micro:bit)&#xa;------------------------------------&#xa;+ graczX, meteorX, meteorY: number&#xa;+ punkty, tempo: number&#xa;+ idGracza, adresAPI: string&#xa;+ losujMeteor() / rysujPlansze()&#xa;+ radio.sendString(komunikat)" vertex="1">
+          <mxGeometry height="130" width="300" x="80" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="cle1" edge="1" parent="1" source="cl2" style="edgeStyle=orthogonalEdgeStyle;" target="cl1" value="waliduje dane">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cle2" edge="1" parent="1" source="cl2" style="edgeStyle=orthogonalEdgeStyle;" target="cl3" value="zapisuje / czyta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
