@@ -16,18 +16,21 @@ W momencie kolizji gra kończy się, wyświetla zdobyte punkty i wysyła wynik d
 ## 3. Standard komunikacji
 
 ### Komunikat radiowy z płytki micro:bit (grupa 67)
+Po zakończeniu rozgrywki urządzenie wysyła pojedynczy pakiet tekstowy o maksymalnej długości **19 znaków** (zgodnie z limitem `radio.sendString()` w MakeCode), zawierający identyfikator ASCII oraz całkowity wynik oddzielone znakiem `|`:
 ```text
-id:<wartość>;wynik:<wartość>;adresAPI:<wartość>
+<id>|<wynik>
 ```
-Przykład wysyłanej wiadomości:
+Przykład wysyłanej ramki:
 ```text
-id:G1;wynik:120;adresAPI:[https://gra.dpalamar.pl/wyniki](https://gra.dpalamar.pl/wyniki)
+22|120
 ```
+Przed nadaniem pakietu kod weryfikuje poprawność znaków ASCII identyfikatora (brak separatora `|` oraz znaków końca linii) oraz długość całej wiadomości (`<= 19` znaków).
 
-### Żądanie HTTP POST z bramy (JSON)
+### Żądanie HTTP POST z bramy wykładowcy do API (JSON)
+Brama wykładowcy na podstawie identyfikatora dopasowuje w arkuszu adres endpointu (`https://gra.dpalamar.pl/wyniki`) i przesyła wynik metodą `POST`:
 ```json
 {
-  "id": "G1",
+  "id": "22",
   "wynik": 120
 }
 ```
